@@ -1,7 +1,7 @@
 using Unity.Burst;
 using Unity.Collections;
 using Unity.Entities;
-using Unity.NetCode;
+using Unity.Netcode;
 using Unity.Services.Samples;
 using UnityEngine;
 using static Unity.Entities.SystemAPI;

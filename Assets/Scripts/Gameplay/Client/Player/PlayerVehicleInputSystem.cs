@@ -9,7 +9,7 @@ using Unity.MegacityMetro.UI;
 #else
 using UnityEngine;
 #endif
-using Unity.NetCode;
+using Unity.Netcode;
 
 namespace Unity.MegacityMetro.Gameplay
 {

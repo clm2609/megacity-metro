@@ -3,7 +3,7 @@ using Unity.Entities;
 using Unity.Mathematics;
 using Unity.MegacityMetro.Gameplay;
 using Unity.MegacityMetro.UI;
-using Unity.NetCode;
+using Unity.Netcode;
 using Unity.Transforms;
 
 namespace Unity.MegacityMetro.CameraManagement

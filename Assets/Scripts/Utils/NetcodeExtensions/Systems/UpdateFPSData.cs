@@ -2,7 +2,7 @@
 using Unity.Entities;
 using Unity.Mathematics;
 
-namespace Unity.NetCode.Extensions
+namespace Unity.Netcode.Extensions
 {
     [UpdateAfter(typeof(InitializeNetcodePanelStatsSystem))]
     [UpdateInGroup(typeof(NetCodePanelStats))]

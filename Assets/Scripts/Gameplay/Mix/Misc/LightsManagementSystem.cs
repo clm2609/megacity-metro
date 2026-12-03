@@ -6,7 +6,7 @@ using Unity.Collections;
 using Unity.Entities;
 using Unity.Jobs;
 using Unity.Mathematics;
-using Unity.NetCode;
+using Unity.Netcode;
 using Unity.Physics;
 using Unity.Rendering;
 using Unity.Transforms;
@@ -51,7 +51,7 @@ public partial struct LightsManagementSystem : ISystem
         state.RequireForUpdate<GeneralSettings>();
         state.RequireForUpdate<PhysicsWorldSingleton>();
 
-        _untaggedLightsQuery = new EntityQueryBuilder(Allocator.Temp).WithAll<Light>().WithNone<LightTag>().Build(ref state);
+        _untaggedLightsQuery = new EntityQueryBuilder(Allocator.Temp).WithAll<CompanionComponent<Light>>().WithNone<LightTag>().Build(ref state);
         
         _closestLights = new NativeList<ManagedLightData>(16, Allocator.Persistent);
         _prevClosestLights = new NativeList<ManagedLightData>(16, Allocator.Persistent);
@@ -110,7 +110,7 @@ public partial struct LightsManagementSystem : ISystem
             // Initialization +  disabling of lights
             foreach (var (lightTag, entity) in SystemAPI.Query<RefRO<LightTag>>().WithNone<CullableLight>().WithNone<LightIgnoreTag>().WithEntityAccess())
             {
-                Light lightComponent = state.EntityManager.GetComponentObject<Light>(entity);
+                Light lightComponent = state.EntityManager.GetCompanion<Light>(entity);
                 if (lightComponent.type == LightType.Directional)
                 {
                     ecb.AddComponent<LightIgnoreTag>(entity);
@@ -145,7 +145,7 @@ public partial struct LightsManagementSystem : ISystem
                     RefRW<CullableLight> managedLight = managedLightLookup.GetRefRW(data.Entity);
                     if (managedLight.IsValid)
                     {
-                        Light light = state.EntityManager.GetComponentObject<Light>(data.Entity);
+                        Light light = state.EntityManager.GetCompanion<Light>(data.Entity);
 
                         // Enable new lights
                         if (!IsInList(data.Entity, ref _prevClosestLights))
@@ -167,9 +167,9 @@ public partial struct LightsManagementSystem : ISystem
                 Entity entity = _prevClosestLights[i].Entity;
                 if (!IsInList(entity, ref _closestLights))
                 {
-                    if (state.EntityManager.HasComponent<Light>(entity))
+                    if (state.EntityManager.HasComponent<CompanionComponent<Light>>(entity))
                     {
-                        state.EntityManager.GetComponentObject<Light>(entity).gameObject.SetActive(false);
+                        state.EntityManager.GetCompanion<Light>(entity).gameObject.SetActive(false);
                     }
                 }
             }

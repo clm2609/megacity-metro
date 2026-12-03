@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEngine.UIElements.Experimental;
 
-namespace Unity.NetCode
+namespace Unity.Netcode
 {
     /// <summary>
     /// Shows diagnostics of the performance, and Ping.
@@ -130,7 +130,7 @@ namespace Unity.NetCode
             m_EntitiesLabel.text = value.ToString("n0");
         }
 
-        public void SetGhostsLabel(GhostCount value)
+        public void SetGhostsLabel(Unity.Netcode.GhostCount value)
         {
             m_GhostsLabel.text = value.GhostCountOnServer.ToString("n0");
         }

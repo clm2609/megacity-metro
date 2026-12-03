@@ -1,5 +1,5 @@
 using Unity.Entities;
-using Unity.NetCode;
+
 
 namespace Unity.MegacityMetro.Utils
 {
@@ -11,7 +11,7 @@ namespace Unity.MegacityMetro.Utils
     {
     }
     
-    [GhostComponent(PrefabType = GhostPrefabType.Client)]
+    [Unity.Netcode.GhostComponent(PrefabType = Unity.Netcode.GhostPrefabType.Client)]
     public struct SetPlayerColorTag : IComponentData
     {
     }

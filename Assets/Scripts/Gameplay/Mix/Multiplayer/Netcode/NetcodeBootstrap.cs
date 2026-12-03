@@ -1,7 +1,7 @@
 using Gameplay;
 using JetBrains.Annotations;
 using Unity.Entities;
-using Unity.NetCode;
+using Unity.Netcode;
 using Unity.Networking.Transport;
 using UnityEngine;
 using Unity.MegacityMetro.Gameplay;

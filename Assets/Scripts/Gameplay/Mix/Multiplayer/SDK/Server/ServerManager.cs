@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Gameplay.Mix.Multiplayer.SDK.Server;
 using Unity.Entities;
-using Unity.NetCode;
+using Unity.Netcode;
 using Unity.Services.Authentication;
 using Unity.Services.Authentication.Server;
 using Unity.Services.Core;

@@ -1,7 +1,7 @@
 using System;
 using Unity.Entities;
 using Unity.MegacityMetro.Gameplay;
-using Unity.NetCode.Extensions;
+using Unity.Netcode.Extensions;
 using Unity.Transforms;
 using Random = Unity.Mathematics.Random;
 

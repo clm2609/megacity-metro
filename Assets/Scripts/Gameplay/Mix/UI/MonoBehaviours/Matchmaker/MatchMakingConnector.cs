@@ -1,7 +1,7 @@
 ﻿using System.Threading.Tasks;
 using Unity.MegacityMetro.Gameplay;
 using Unity.MegacityMetro.UI;
-using Unity.NetCode.Extensions;
+using Unity.Netcode.Extensions;
 using Unity.Services.MultiplayerSDK.Utils;
 using Unity.Services.MultiplayerSDK.Client;
 using UnityEngine;

@@ -4,7 +4,7 @@ using Unity.Assertions;
 using Unity.Burst;
 using Unity.Collections.LowLevel.Unsafe;
 using Unity.Mathematics;
-using Unity.NetCode;
+using Unity.Netcode;
 using Unity.Transforms;
 
 namespace Unity.MegacityMetro.Gameplay

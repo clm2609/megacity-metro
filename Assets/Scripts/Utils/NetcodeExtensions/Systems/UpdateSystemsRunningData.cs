@@ -1,7 +1,7 @@
 ﻿using Unity.Burst;
 using Unity.Entities;
 
-namespace Unity.NetCode.Extensions
+namespace Unity.Netcode.Extensions
 {
     [UpdateAfter(typeof(UpdateFPSData))]
     [UpdateInGroup(typeof(NetCodePanelStats))]

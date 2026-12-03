@@ -3,7 +3,7 @@ using System;
 using System.Diagnostics;
 using System.Threading.Tasks;
 using Unity.Entities;
-using Unity.NetCode;
+using Unity.Netcode;
 using Unity.Networking.Transport;
 using Unity.Services.Multiplayer;
 
@@ -12,8 +12,8 @@ namespace Unity.Services.MultiplayerSDK.Client
     class CustomEntitiesNetworkHandler : INetworkHandler
     {
         NetworkConfiguration m_Configuration;
-        World m_ClientWorld;
-        World m_ServerWorld;
+        NetcodeWorld m_ClientWorld;
+        NetcodeWorld m_ServerWorld;
 
         NetworkStreamDriver m_ClientDriver;
         NetworkStreamDriver m_ServerDriver;

@@ -3,7 +3,7 @@ using System.Linq;
 using Unity.Services.Core.Editor.Environments;
 using UnityEngine;
 using UnityEditor;
-using Unity.Tutorials.Core.Editor;
+using Unity.Tutorials.Editor;
 using UnityEditor.UIElements;
 using UnityEngine.UIElements;
 

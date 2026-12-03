@@ -3,30 +3,9 @@ using UnityEngine.UIElements;
 
 namespace MegacityMetro.CustomUI
 {
-    public class CustomToggle : BaseField<bool>
+    [UxmlElement]
+    public partial class CustomToggle : BaseField<bool>
     {
-        public new class UxmlFactory : UxmlFactory<CustomToggle, UxmlTraits>
-        {
-        }
-
-        public new class UxmlTraits : BaseFieldTraits<bool, UxmlBoolAttributeDescription>
-        {
-            UxmlStringAttributeDescription m_FirstOptionText = new() {name = "first-option"};
-            UxmlStringAttributeDescription m_SecondOptionText = new() {name = "second-option"};
-            
-            public override IEnumerable<UxmlChildElementDescription> uxmlChildElementsDescription
-            {
-                get { yield break; }
-            }
-            
-            public override void Init(VisualElement ve, IUxmlAttributes bag, CreationContext cc)
-            {
-                base.Init(ve, bag, cc);
-                ((CustomToggle)ve).FirstOption = m_FirstOptionText.GetValueFromBag(bag, cc);
-                ((CustomToggle)ve).SecondOption = m_SecondOptionText.GetValueFromBag(bag, cc);
-            }
-        }
-
         public static readonly new string ussClassName = "custom-toggle";
         public static readonly new string inputUssClassName = "custom-toggle__input";
         public static readonly string inputOptionUssClassName = "custom-toggle__input-option";
@@ -36,11 +15,13 @@ namespace MegacityMetro.CustomUI
         private Label m_FirstOption;
         private Label m_SecondOption;
 
+        [UxmlAttribute("first-option")]
         public string FirstOption
         {
             get => m_FirstOption.text;
             set => m_FirstOption.text = value;
         }
+        [UxmlAttribute("second-option")]
         public string SecondOption
         {
             get => m_SecondOption.text;

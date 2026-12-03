@@ -1,7 +1,7 @@
 ﻿using Unity.Burst;
 using Unity.Entities;
 
-namespace Unity.NetCode.Extensions
+namespace Unity.Netcode.Extensions
 {
     [UpdateAfter(typeof(UpdateFPSData))]
     [UpdateInGroup(typeof(NetCodePanelStats))]
@@ -19,7 +19,7 @@ namespace Unity.NetCode.Extensions
             if (!playerStats.ShouldUpdate)
                 return;
 
-            foreach (var (networkId, networkSnapshotAck) in SystemAPI.Query<RefRO<NetworkId>, RefRO<NetworkSnapshotAck>>())
+            foreach (var (networkId, networkSnapshotAck) in SystemAPI.Query<RefRO<Unity.Netcode.NetworkId>, RefRO<Unity.Netcode.NetworkSnapshotAck>>())
             {
                 if (playerStats.NetworkId == networkId.ValueRO.Value)
                 {

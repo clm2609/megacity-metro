@@ -2,10 +2,9 @@ using UnityEngine.UIElements;
 
 namespace MegacityMetro.CustomUI
 {
-    public class CustomSlider : Slider
+    [UxmlElement]
+    public partial class CustomSlider : Slider
     {
-        public new class UxmlFactory : UxmlFactory<CustomSlider, UxmlTraits> { }
-
         public CustomSlider() : this(null) { }
 
         public CustomSlider(string label, float start = 0.0f, float end = 10f,

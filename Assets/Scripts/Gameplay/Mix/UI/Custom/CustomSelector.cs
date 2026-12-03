@@ -4,55 +4,9 @@ using UnityEngine.UIElements;
 
 namespace MegacityMetro.CustomUI
 {
-    public class CustomSelector : BaseField<string>
+    [UxmlElement]
+    public partial class CustomSelector : BaseField<string>
     {
-        public new class UxmlFactory : UxmlFactory<CustomSelector, UxmlTraits> { }
-
-        public new class UxmlTraits : BaseFieldTraits<string, UxmlStringAttributeDescription>
-        {
-            private UxmlIntAttributeDescription m_Index;
-            private UxmlStringAttributeDescription m_Choices;
-
-            public override void Init(VisualElement ve, IUxmlAttributes bag, CreationContext cc)
-            {
-                base.Init(ve, bag, cc);
-                CustomSelector customSelector = (CustomSelector)ve;
-                List<string> choiceList = ParseChoiceList(m_Choices.GetValueFromBag(bag, cc));
-                if (choiceList != null)
-                    customSelector.choices = choiceList;
-                customSelector.index = m_Index.GetValueFromBag(bag, cc);
-            }
-
-            public UxmlTraits()
-            {
-                UxmlIntAttributeDescription attributeDescription1 = new UxmlIntAttributeDescription
-                {
-                    name = "index",
-                    defaultValue = -1
-                };
-                m_Index = attributeDescription1;
-
-                UxmlStringAttributeDescription attributeDescription2 = new UxmlStringAttributeDescription
-                {
-                    name = "choices"
-                };
-                m_Choices = attributeDescription2;
-            }
-
-            private static List<string> ParseChoiceList(string choicesFromBag)
-            {
-                if (string.IsNullOrEmpty(choicesFromBag.Trim()))
-                    return null;
-                string[] strArray = choicesFromBag.Split(',');
-                if (strArray.Length == 0)
-                    return null;
-                List<string> choiceList = new List<string>();
-                foreach (string str in strArray)
-                    choiceList.Add(str.Trim());
-                return choiceList;
-            }
-        }
-
         private new static readonly string ussClassName = "custom-selector";
         private static readonly string textElementUssClassName = "custom-selector__text";
         private static readonly string fieldContainerUssClassName = "custom-selector__container";
@@ -131,7 +85,8 @@ namespace MegacityMetro.CustomUI
             value = m_Choices[m_Index];
         }
 
-        public virtual List<string> choices
+        [UxmlAttribute("choices")]
+        public List<string> choices
         {
             get => m_Choices;
             set
@@ -141,6 +96,7 @@ namespace MegacityMetro.CustomUI
             }
         }
 
+        [UxmlAttribute("index")]
         public int index
         {
             get => m_Index;

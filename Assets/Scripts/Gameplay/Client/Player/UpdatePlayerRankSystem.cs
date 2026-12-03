@@ -1,10 +1,10 @@
 ﻿using Unity.Burst;
 using Unity.Collections;
 using Unity.Entities;
-using Unity.NetCode;
+using Unity.Netcode;
 using System.Collections.Generic;
 using Unity.MegacityMetro.UI;
-using Unity.NetCode.Extensions;
+using Unity.Netcode.Extensions;
 
 namespace Unity.MegacityMetro.Gameplay
 {
@@ -43,10 +43,13 @@ namespace Unity.MegacityMetro.Gameplay
             var playerCount = m_PlayersQuery.CalculateEntityCount();
             var ranking = CollectionHelper.CreateNativeArray<PlayerScoreAspect>(playerCount, state.WorldUpdateAllocator);
             var index = 0;
-            foreach (var player in SystemAPI.Query<PlayerScoreAspect>())
+            foreach (var (score, platform, name, ghostOwner, entity) in SystemAPI
+                         .Query<RefRW<PlayerScore>, RefRO<PlayerPlatform>, RefRO<PlayerName>, RefRO<GhostOwner>>()
+                         .WithEntityAccess())
             {
-                player.SetIsLocalPlayer(ref localEntityPlayer);
-                ranking[index] = player;
+                score.ValueRW.IsLocalPlayer = entity.Equals(localEntityPlayer);
+                ranking[index] = PlayerScoreAspect.Create(entity, score.ValueRO, platform.ValueRO, name.ValueRO,
+                    ghostOwner.ValueRO);
                 index++;
             }
             ranking.Sort(new SortableScoreComparer());

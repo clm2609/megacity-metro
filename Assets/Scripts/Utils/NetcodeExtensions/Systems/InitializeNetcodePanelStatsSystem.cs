@@ -1,7 +1,7 @@
 ﻿using Unity.Burst;
 using Unity.Entities;
 
-namespace Unity.NetCode.Extensions
+namespace Unity.Netcode.Extensions
 {
     [WorldSystemFilter(WorldSystemFilterFlags.LocalSimulation | WorldSystemFilterFlags.ClientSimulation, WorldSystemFilterFlags.LocalSimulation | WorldSystemFilterFlags.ClientSimulation)]
     public partial class NetCodePanelStats : ComponentSystemGroup
@@ -18,8 +18,8 @@ namespace Unity.NetCode.Extensions
             state.Enabled = false;
 #endif
             
-            m_LocalPlayerQuery = state.GetEntityQuery(ComponentType.ReadOnly<GhostOwner>(),
-                                                      ComponentType.ReadOnly<GhostOwnerIsLocal>(),
+            m_LocalPlayerQuery = state.GetEntityQuery(ComponentType.ReadOnly<Unity.Netcode.GhostOwner>(),
+                                                      ComponentType.ReadOnly<Unity.Netcode.GhostOwnerIsLocal>(),
                                                       ComponentType.ReadOnly<PlayerName>(),
                                                       ComponentType.Exclude<PlayerStats>());
             state.RequireForUpdate(m_LocalPlayerQuery);
@@ -30,7 +30,7 @@ namespace Unity.NetCode.Extensions
         {
             state.EntityManager.AddComponent<PlayerStats>(m_LocalPlayerQuery);
             foreach (var (playerName, ghostOwner, entity) in 
-                            SystemAPI.Query<RefRO<PlayerName>,RefRO<GhostOwner>>()
+                            SystemAPI.Query<RefRO<PlayerName>,RefRO<Unity.Netcode.GhostOwner>>()
                             .WithAll<PlayerStats>()
                             .WithEntityAccess())
             {

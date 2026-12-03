@@ -1,6 +1,6 @@
 using UnityEditor; // Don't think we can rely on this shipped in runtime code?
 using UnityEngine;
-using Unity.NetCode;
+using Unity.Netcode;
 
 namespace Unity.Services.MultiplayerSDK.Utils
 {

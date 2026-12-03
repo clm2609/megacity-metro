@@ -1,6 +1,6 @@
 ﻿using Unity.Entities;
 using Unity.MegacityMetro.Gameplay;
-using Unity.NetCode;
+using Unity.Netcode;
 using static Unity.Entities.SystemAPI;
 
 namespace Unity.MegacityMetro.UI

@@ -5,8 +5,8 @@ using Unity.Entities;
 using Unity.Jobs;
 using Unity.Mathematics;
 using Unity.MegacityMetro.Gameplay;
-using Unity.NetCode;
-using Unity.NetCode.Extensions;
+using Unity.Netcode;
+using Unity.Netcode.Extensions;
 using Unity.Transforms;
 using UnityEngine;
 #if UNITY_SERVER && !UNITY_EDITOR
@@ -112,7 +112,7 @@ namespace Unity.MegacityMetro
             });
             state.EntityManager.AddComponentData(grid, new GhostImportance
             {
-                ScaleImportanceFunction = GhostDistanceImportance.ScaleFunctionPointer,
+                BatchScaleImportanceFunction = GhostDistanceImportance.BatchScaleFunctionPointer,
                 GhostConnectionComponentType = ComponentType.ReadOnly<GhostConnectionPosition>(),
                 GhostImportanceDataType = ComponentType.ReadOnly<GhostDistanceData>(),
                 GhostImportancePerChunkDataType = ComponentType.ReadOnly<GhostDistancePartitionShared>(),

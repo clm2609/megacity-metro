@@ -3,7 +3,7 @@ using Unity.Entities;
 using Unity.Mathematics;
 using Unity.Physics;
 using Unity.Transforms;
-using Unity.NetCode;
+using Unity.Netcode;
 using UnityEngine;
 using Utils.Misc;
 

@@ -3,8 +3,8 @@ using Unity.Burst;
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Jobs;
-using Unity.NetCode;
-using Unity.NetCode.Extensions;
+using Unity.Netcode;
+using Unity.Netcode.Extensions;
 using static Unity.Entities.SystemAPI;
 using Random = Unity.Mathematics.Random;
 

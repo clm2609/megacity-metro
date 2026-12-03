@@ -1,5 +1,5 @@
 ﻿using Unity.Mathematics;
-using Unity.NetCode;
+using Unity.Netcode;
 
 namespace Unity.MegacityMetro.Gameplay
 {

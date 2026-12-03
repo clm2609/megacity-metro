@@ -2,7 +2,7 @@
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
-using Unity.NetCode.Extensions;
+using Unity.Netcode.Extensions;
 using Unity.Transforms;
 
 namespace Unity.MegacityMetro.Gameplay

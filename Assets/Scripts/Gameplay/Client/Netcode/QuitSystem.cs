@@ -5,7 +5,7 @@
 using UnityEngine;
 #endif
 using Unity.Entities;
-using Unity.NetCode;
+using Unity.Netcode;
 
 namespace Unity.MegacityMetro.Gameplay
 {

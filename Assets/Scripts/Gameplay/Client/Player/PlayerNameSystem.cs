@@ -1,6 +1,6 @@
 using Unity.Entities;
-using Unity.NetCode;
-using Unity.NetCode.Extensions;
+using Unity.Netcode;
+using Unity.Netcode.Extensions;
 using Unity.Transforms;
 using static Unity.Entities.SystemAPI;
 

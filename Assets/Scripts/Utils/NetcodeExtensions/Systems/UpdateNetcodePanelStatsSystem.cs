@@ -1,7 +1,7 @@
 using UnityEngine;
 using Unity.Entities;
 
-namespace Unity.NetCode.Extensions
+namespace Unity.Netcode.Extensions
 {
     /// <summary>
     /// Collects system information metrics
@@ -25,10 +25,10 @@ namespace Unity.NetCode.Extensions
             state.Enabled = false;
 #endif
 
-            m_TotalPlayersQuery = state.GetEntityQuery(ComponentType.ReadOnly<GhostOwner>());
+            m_TotalPlayersQuery = state.GetEntityQuery(ComponentType.ReadOnly<Unity.Netcode.GhostOwner>());
             m_TotalEntities = state.GetEntityQuery(ComponentType.Exclude<EntityCountStats>());
-            state.RequireForUpdate<GhostOwnerIsLocal>();
-            state.RequireForUpdate<GhostCount>();
+            state.RequireForUpdate<Unity.Netcode.GhostOwnerIsLocal>();
+            state.RequireForUpdate<Unity.Netcode.GhostCount>();
             state.RequireForUpdate<PlayerStats>();
         }
         
@@ -58,7 +58,7 @@ namespace Unity.NetCode.Extensions
                 return;
             
             var quality = QualitySettings.names[QualitySettings.GetQualityLevel()];
-            var ghostCount = SystemAPI.GetSingleton<GhostCount>();
+            var ghostCount = SystemAPI.GetSingleton<Unity.Netcode.GhostCount>();
             var entityCount = m_TotalEntities.CalculateEntityCount(); 
             
             NetcodePanelStats.Instance.SetFPSLabel(playerStats.FPS);

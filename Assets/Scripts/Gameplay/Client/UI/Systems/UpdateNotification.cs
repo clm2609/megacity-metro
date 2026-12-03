@@ -1,6 +1,6 @@
 ﻿using Unity.Entities;
 using Unity.MegacityMetro.Gameplay;
-using Unity.NetCode;
+using Unity.Netcode;
 using static Unity.Entities.SystemAPI;
 
 namespace Unity.MegacityMetro.UI
@@ -26,12 +26,12 @@ namespace Unity.MegacityMetro.UI
             if (HUD.Instance == null)
                 return;
 
-            foreach (var playerAspect in Query<PlayerScoreAspect>().WithAll<GhostOwnerIsLocal>())
+            foreach (var playerAspect in Query<RefRO<PlayerScore>>().WithAll<GhostOwnerIsLocal>())
             {
-                if(playerAspect.Kills > m_CurrentKills)
+                if(playerAspect.ValueRO.Kills > m_CurrentKills)
                 {
-                    m_CurrentKills = playerAspect.Kills;
-                    var message = $"<color=#DF3D06>YOU DESTROYED</color>\n{playerAspect.Killed}";
+                    m_CurrentKills = playerAspect.ValueRO.Kills;
+                    var message = $"<color=#DF3D06>YOU DESTROYED</color>\n{playerAspect.ValueRO.KilledPlayer}";
                     HUD.Instance.Notification.Message(message);
                 }
             }

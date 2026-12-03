@@ -1,7 +1,7 @@
 using System.Collections;
 using Unity.Mathematics;
 using Unity.MegacityMetro.Gameplay;
-using Unity.NetCode;
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEngine.UIElements.Experimental;

@@ -1,7 +1,7 @@
 using Unity.Entities;
 using UnityEngine;
 
-namespace Unity.NetCode.Extensions
+namespace Unity.Netcode.Extensions
 {
     /// <summary>
     /// Name generator for bots

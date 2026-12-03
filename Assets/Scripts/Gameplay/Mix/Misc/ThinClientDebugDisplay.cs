@@ -2,7 +2,7 @@
 using Unity.Entities;
 using Unity.MegacityMetro;
 using Unity.MegacityMetro.UGS;
-using Unity.NetCode;
+using Unity.Netcode;
 using UnityEngine;
 
 namespace Gameplay.Netcode

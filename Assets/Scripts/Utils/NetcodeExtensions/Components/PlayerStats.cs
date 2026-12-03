@@ -1,7 +1,7 @@
 ﻿using Unity.Collections;
 using Unity.Entities;
 
-namespace Unity.NetCode.Extensions
+namespace Unity.Netcode.Extensions
 {
     public struct PlayerStats : IComponentData
     {

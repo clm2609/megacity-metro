@@ -1,14 +1,14 @@
 ﻿using Unity.Collections;
 using Unity.Entities;
 
-namespace Unity.NetCode.Extensions
+namespace Unity.Netcode.Extensions
 {
     /// <summary>
     /// Stores the player's name
     /// </summary>
     public struct PlayerName : IComponentData
     {
-        [GhostField] public FixedString64Bytes Name;
+        [Unity.Netcode.GhostField] public FixedString64Bytes Name;
     }
     
     /// <summary>
@@ -24,7 +24,7 @@ namespace Unity.NetCode.Extensions
     /// </summary>
     public struct PlayerUASID : IComponentData
     {
-        [GhostField] public FixedString64Bytes UASId;
+        [Unity.Netcode.GhostField] public FixedString64Bytes UASId;
     }
 
     /// <summary>

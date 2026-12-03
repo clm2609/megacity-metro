@@ -1,7 +1,7 @@
 using Unity.Entities;
 using UnityEngine;
 
-namespace Unity.NetCode.Extensions
+namespace Unity.Netcode.Extensions
 {
     [DisallowMultipleComponent]
     public class EnableConnectionMonitorAuthoring : MonoBehaviour

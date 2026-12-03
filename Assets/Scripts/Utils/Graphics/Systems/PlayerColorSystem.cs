@@ -2,7 +2,7 @@
 using Unity.Collections;
 using Unity.Entities;
 using Unity.MegacityMetro.Utils;
-using Unity.NetCode;
+
 using Unity.Transforms;
 using static Unity.Entities.SystemAPI;
 
@@ -55,7 +55,7 @@ namespace Unity.MegacityMetro.Gameplay
         public void OnCreate(ref SystemState state)
         {
             state.RequireForUpdate<MultiMaterialUpdated>();
-            state.RequireForUpdate<NetworkId>();
+            state.RequireForUpdate<Unity.Netcode.NetworkId>();
         }
 
         [BurstCompile]
@@ -63,7 +63,7 @@ namespace Unity.MegacityMetro.Gameplay
         {
             var commandBuffer = new EntityCommandBuffer(Allocator.Temp);
 
-            foreach (var (ghostOwner, linkedEntityGroup) in Query<RefRO<GhostOwner>, DynamicBuffer<LinkedEntityGroup>>()
+            foreach (var (ghostOwner, linkedEntityGroup) in Query<RefRO<Unity.Netcode.GhostOwner>, DynamicBuffer<LinkedEntityGroup>>()
                          .WithAll<SetPlayerColorTag>())
             {
                 var deterministicColor = PlayerColor.Get(ghostOwner.ValueRO.NetworkId);

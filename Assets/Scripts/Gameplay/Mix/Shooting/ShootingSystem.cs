@@ -1,6 +1,7 @@
 using Unity.Burst;
 using Unity.Entities;
-using Unity.NetCode;
+using Unity.Netcode;
+using Unity.Netcode.NetcodeTime;
 using Unity.Physics;
 using static Unity.Entities.SystemAPI;
 

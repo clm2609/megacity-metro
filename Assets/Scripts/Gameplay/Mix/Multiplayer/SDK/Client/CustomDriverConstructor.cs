@@ -1,7 +1,7 @@
 // Copy of internal reference
 using Unity.Entities;
 using Unity.MegacityMetro;
-using Unity.NetCode;
+using Unity.Netcode;
 using Unity.Networking.Transport;
 using Unity.Networking.Transport.Relay;
 using Unity.Services.Multiplayer;
@@ -21,7 +21,7 @@ namespace Unity.Services.MultiplayerSDK.Client
         public int ServerUdpDriverId { get; private set; } = InvalidDriverId;
         public int ServerWebSocketDriverId { get; private set; } = InvalidDriverId;
 
-        public void CreateClientDriver(World world, ref NetworkDriverStore driverStore, NetDebug netDebug)
+        public void CreateClientDriver(NetcodeWorld world, ref NetworkDriverStore driverStore, NetDebug netDebug)
         {
 #if !UNITY_WEBGL
             var ipcSettings = DefaultDriverBuilder.GetNetworkSettings();
@@ -51,7 +51,7 @@ namespace Unity.Services.MultiplayerSDK.Client
 #endif
         }
 
-        public void CreateServerDriver(World world, ref NetworkDriverStore driverStore, NetDebug netDebug)
+        public void CreateServerDriver(NetcodeWorld world, ref NetworkDriverStore driverStore, NetDebug netDebug)
         {
 #if !UNITY_WEBGL
             var ipcSettings = DefaultDriverBuilder.GetNetworkSettings();

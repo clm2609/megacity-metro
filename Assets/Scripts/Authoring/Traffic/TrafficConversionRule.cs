@@ -45,7 +45,7 @@ namespace Unity.MegacityMetro.Traffic
         public Dictionary<float3, int> MergeMap = new();
 
         // TODO: use native hashmap
-        public Dictionary<int, int> PathMap = new();
+        public Dictionary<EntityId, int> PathMap = new();
         public Dictionary<float3, int> RampMap = new();
         public int RIndex;
 
@@ -53,8 +53,11 @@ namespace Unity.MegacityMetro.Traffic
         {
             var sections = new NativeList<RoadSection>(Allocator.Temp);
             var rootSceneEntity = Entity.Null;
-            Entities.ForEach((Entity e, ref TrafficPathBakingData trafficPathBakingData) =>
+            var pathEntities = SystemAPI.QueryBuilder().WithAll<TrafficPathBakingData>().Build()
+                .ToEntityArray(Allocator.Temp);
+            foreach (var e in pathEntities)
             {
+                var trafficPathBakingData = EntityManager.GetComponentData<TrafficPathBakingData>(e);
                 var path = trafficPathBakingData.Authoring.Value;
                 if (rootSceneEntity == Entity.Null)
                 {
@@ -64,7 +67,7 @@ namespace Unity.MegacityMetro.Traffic
 
                 var entity = trafficPathBakingData.Entity;
                 var numPathNodes = path.GetNumNodes();
-                PathMap.Add(path.GetInstanceID(), RIndex);
+                PathMap.Add(path.GetEntityId(), RIndex);
 
                 var roadSettings = path.gameObject.GetComponentInParent<RoadSettings>();
 
@@ -149,22 +152,22 @@ namespace Unity.MegacityMetro.Traffic
                     RIndex++;
                     sections.Add(rs);
                 }
-            }).WithStructuralChanges().Run();
+            }
             if (rootSceneEntity == Entity.Null)
             {
                 return;
             }
 
             // Loop over the paths again to start building the ramps and merges
-            Entities.ForEach((ref TrafficPathBakingData trafficPathBakingData) =>
+            foreach (var trafficPathBakingData in SystemAPI.Query<RefRO<TrafficPathBakingData>>())
             {
-                var path = trafficPathBakingData.Authoring.Value;
+                var path = trafficPathBakingData.ValueRO.Authoring.Value;
                 var numPathNodes = path.GetNumNodes();
 
                 // Handle On Ramp roads
                 if (path.isOnRamp)
                 {
-                    var rsRampIdx = PathMap[path.GetInstanceID()];
+                    var rsRampIdx = PathMap[path.GetEntityId()];
                     var rampEntry =
                         math.round((path.GetReversibleRawPosition(0) + new float3(path.transform.position)) *
                                    Constants.NodePositionRounding) / Constants.NodePositionRounding;
@@ -198,7 +201,7 @@ namespace Unity.MegacityMetro.Traffic
                     if (MergeMap.ContainsKey(pos))
                     {
                         var mergeFromIndex = MergeMap[pos];
-                        var mergeToBase = PathMap[path.GetInstanceID()];
+                        var mergeToBase = PathMap[path.GetEntityId()];
 
                         if (mergeFromIndex > 0 && mergeFromIndex != mergeToBase + n)
                         {
@@ -211,7 +214,7 @@ namespace Unity.MegacityMetro.Traffic
                         }
                     }
                 }
-            }).WithoutBurst().Run();
+            }
             using var blobBuilder = new BlobBuilder(Allocator.Temp);
             ref var sectionsBlob = ref blobBuilder.ConstructRoot<RoadSectionBlob>();
             var sectionsDataBuilder = blobBuilder.Allocate(ref sectionsBlob.RoadSections, sections.Length);

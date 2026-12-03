@@ -1,6 +1,6 @@
 ﻿using Unity.Burst;
 using Unity.Entities;
-using Unity.NetCode.Extensions;
+using Unity.Netcode.Extensions;
 using Unity.Transforms;
 
 namespace Unity.MegacityMetro.Gameplay

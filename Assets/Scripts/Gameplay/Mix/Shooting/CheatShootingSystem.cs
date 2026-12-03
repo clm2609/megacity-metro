@@ -1,7 +1,8 @@
 ﻿using Unity.Entities;
-using Unity.NetCode;
+using Unity.Netcode;
+using Unity.Netcode.NetcodeTime;
 using static Unity.Entities.SystemAPI;
-using Unity.NetCode.Extensions;
+using Unity.Netcode.Extensions;
 
 namespace Unity.MegacityMetro.Gameplay
 {
